@@ -1,0 +1,47 @@
+##指定应用名称以及数据库配置
+#spring:
+#  application:
+#    name: GraduationThesis_Backend
+#  datasource:
+#    driver-class-name: com.mysql.cj.jdbc.Driver
+#    url: jdbc:mysql://localhost:3306/school_second_hand?useUnicode=true&characterEncoding=utf-8&serverTimezone=Asia/shanghai&allowMultiQueries=true
+#    username: root
+#    password: hjh2937337944
+#服务器
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+#mybatis:
+#  configuration:
+#     map-underscore-to-camel-case: true
+#     log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+#     call-setters-on-nulls: true
+#  mapper-locations: classpath:mybatis/*.xml
+#  type-aliases-package: com.report.graduationthesisbackend.entity
+
+spring:
+  application:
+    name: GraduationThesis_Backend
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    # 新增 3 个关键参数，解决 MySQL 8.0 连接兼容问题
+    url: jdbc:mysql://localhost:3306/school_second_hand?useUnicode=true&characterEncoding=utf-8&serverTimezone=Asia/Shanghai&allowMultiQueries=true&allowPublicKeyRetrieval=true&useSSL=false&enabledTLSProtocols=TLSv1.2
+    username: root  # 你的 MySQL 用户名（如 root）
+    password: hjh2937337944  # 你的 MySQL 密码（如 123456，空密码写 password: ""）
+    # 连接池超时配置，避免连接等待过久
+    hikari:
+      connection-timeout: 60000  # 连接超时 60 秒（之前 30 秒可能不够）
+      maximum-pool-size: 15
+      idle-timeout: 600000
+  thymeleaf:
+    enabled: false
+
+# MyBatis 配置保持不变
+mybatis:
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+    call-setters-on-nulls: true
+  mapper-locations: classpath:mybatis/*.xml
+  type-aliases-package: com.report.graduationthesisbackend.entity

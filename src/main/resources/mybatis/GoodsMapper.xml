@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!-- namespace：必须对应Mapper接口的全类名，确保XML与接口绑定 -->
+<mapper namespace="com.report.graduationthesis_backend.mapper.GoodsMapper">
+    <!-- 新增商品：对应GoodsMapper.insertGoods方法 -->
+    <insert id="insertGoods" parameterType="com.report.graduationthesis_backend.entity.Goods" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO goods (goods_name, goods_desc, price, original_price, goods_img, category, user_id, status, create_time, update_time)
+        VALUES (#{goodsName}, #{goodsDesc}, #{price}, #{originalPrice}, #{goodsImg}, #{category}, #{userId}, 1, NOW(), NOW())
+    </insert>
+    <!-- 根据商品ID查询商品：对应GoodsMapper.selectGoodsById方法 -->
+    <select id="selectGoodsById" parameterType="Long" resultType="com.report.graduationthesis_backend.entity.Goods">
+        SELECT * FROM goods WHERE id = #{id}
+    </select>
+    <!-- 查询所有在售商品：对应GoodsMapper.selectAllOnSaleGoods方法 -->
+    <select id="selectAllOnSaleGoods" resultType="com.report.graduationthesis_backend.entity.Goods">
+        SELECT * FROM goods WHERE status = 1 ORDER BY create_time DESC
+    </select>
+    <!-- 修改商品状态：对应GoodsMapper.updateGoodsStatus方法 -->
+    <update id="updateGoodsStatus" parameterType="com.report.graduationthesis_backend.entity.Goods">
+        UPDATE goods
+        SET status = #{status}, update_time = NOW()
+        WHERE id = #{id} AND user_id = #{userId}
+    </update>
+</mapper>

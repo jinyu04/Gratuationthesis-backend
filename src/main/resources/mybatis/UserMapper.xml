@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!-- namespace：必须对应Mapper接口的全类名，确保XML与接口绑定 -->
+<mapper namespace="com.report.graduationthesis_backend.mapper.UserMapper">
+    <!--新增用户方法实现-->
+    <insert id="insertUser" parameterType="com.report.graduationthesis_backend.entity.User" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO user(user_name,password,real_name,phone,avatar,create_time,update_time,status)
+        VALUES (#{userName},#{password},#{realName},#{phone},#{avatar},NOW(),NOW(),1)
+    </insert>
+    <!--根据用户名查询用户方法-->
+    <select id="selectUserByUserName" parameterType="String" resultType="com.report.graduationthesis_backend.entity.User">
+        SELECT * FROM user WHERE user_name = #{userName} AND status = 1
+    </select>
+    <!--根据用户ID查询用户方法-->
+    <select id="selectUserById" parameterType="Long" resultType="com.report.graduationthesis_backend.entity.User">
+        SELECT * FROM user WHERE id = #{id} AND status = 1
+    </select>
+</mapper>
